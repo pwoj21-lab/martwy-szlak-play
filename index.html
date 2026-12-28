@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="game.css?v=cd09ac88df2a">
+  <link rel="stylesheet" href="game.css?v=ef5e2311f200">
 </head>
 <body>
   <svg width="0" height="0" id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -72,6 +72,23 @@
     <symbol id="i-arc" viewBox="0 0 150 48">
       <path fill="currentColor" d="M1 24 30 9l21 8 8-5L30 1l43 5 14 12h43l13-6 6 12-6 12-13-6H87L73 42l-43 5 29-11-8-5-21 8Z"/>
       <path fill="var(--slot)" d="m43 12-23 13h13l-6 11 19-14H34zm28-1 6 13-6 13-6-13z"/>
+    </symbol>
+    <symbol id="i-harpoon" viewBox="0 0 136 48">
+      <path fill="currentColor" d="M1 22 38 3l-9 13h31L45 2q30 4 38 12h16v6h35v8H99v5H83q-10 10-38 12l15-14H29l9 13Z"/>
+      <path fill="var(--slot)" d="m9 22 17-3-7 3 49-2v5H19l6 2Zm70-5h5v13h-5zm9 0h5v13h-5z"/>
+    </symbol>
+    <symbol id="i-prism" viewBox="0 0 124 48">
+      <path fill="currentColor" d="M1 24 28 12l18 12-18 12ZM30 2l32 5 10 13h45l6 4-6 4H72L62 41l-32 5 23-22ZM67 1l24 7-12 9ZM67 47l24-7-12-9Z"/>
+      <path fill="var(--slot)" d="M8 24 30 18l-5 6 5 5ZM45 8l17 6 4 9ZM45 40l17-6 4-9Z"/>
+    </symbol>
+    <symbol id="i-thorn" viewBox="0 0 128 48">
+      <path fill="currentColor" d="M1 25 36 13 24 3q18 1 36 13L50 1q14 1 31 16L73 5q12 1 27 15l27 4-27 4Q89 42 73 43l8-12Q64 46 50 47l10-15Q42 47 24 45l12-10Z"/>
+      <path fill="var(--slot)" d="M12 25 51 18l38 6-37 5Z"/>
+    </symbol>
+    <symbol id="i-nova" viewBox="0 0 120 52">
+      <path fill="currentColor" d="M16 26 1 21l17-1-8-15 17 10 4-15 5 15 18-11-8 16 15 1-13 6 11 15-21-6-7 16-6-16-19 6Z"/>
+      <circle cx="31" cy="25" r="13" fill="var(--slot)"/><circle cx="31" cy="25" r="9" fill="currentColor"/>
+      <path fill="currentColor" d="M51 2q18 20 1 46l22-8 7-10h36v-9H81l-7-10Z"/>
     </symbol>
     <symbol id="i-medkit" viewBox="0 0 36 36">
       <path fill="currentColor" d="M12 3h12v9h9v12h-9v9H12v-9H3V12h9z"/>
@@ -153,6 +170,22 @@
             <svg><use href="#i-arc"/></svg>
             <div class="ammo"><b></b><em></em></div><span>Grom</span>
           </button>
+          <button id="harpoon" hidden class="gun" title="Harpun · przebicie (8)" aria-label="Harpun">
+            <svg><use href="#i-harpoon"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Harpun</span>
+          </button>
+          <button id="prism" hidden class="gun" title="Pryzmat · salwa odłamków (9)" aria-label="Pryzmat">
+            <svg><use href="#i-prism"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Pryzmat</span>
+          </button>
+          <button id="thorn" hidden class="gun" title="Kolec · zatrute ciernie (0)" aria-label="Kolec">
+            <svg><use href="#i-thorn"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Kolec</span>
+          </button>
+          <button id="nova" hidden class="gun" title="Nova · eksplozja (−)" aria-label="Nova">
+            <svg><use href="#i-nova"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Nova</span>
+          </button>
         </div>
       </div>
       <div id="controls">
@@ -161,12 +194,12 @@
         <button id="fire" class="round" title="Strzel (spacja)" aria-label="Strzel"><svg><use href="#i-fire"/></svg></button>
       </div>
       <div id="hint"><svg><use href="#i-hand"/></svg><span>Dotknij celu, by strzelić</span></div>
-      <a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.1.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
-    aria-label="Pobierz APK na Androida, wersja testowa 1.1.0, 54,4 MB">
+      <a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.2.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
+    aria-label="Pobierz APK na Androida, wersja testowa 1.2.0, 80,8 MB">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
     </svg>
-    <span>Pobierz APK<small>Android · 1.1.0</small></span>
+    <span>Pobierz APK<small>Android · 1.2.0</small></span>
   </a>
       <div id="message" role="status"></div>
       <div id="action"></div>
@@ -174,18 +207,18 @@
     <div id="overlay" hidden>
       <section id="summary" role="dialog" aria-modal="true" aria-labelledby="outcome">
         <div class="kicker">MARTWY SZLAK <i></i> <span id="menuLevel"></span></div>
-        <div class="summary-title"><h2 id="outcome">Pauza</h2><a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.1.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
-    aria-label="Pobierz APK na Androida, wersja testowa 1.1.0, 54,4 MB">
+        <div class="summary-title"><h2 id="outcome">Pauza</h2><a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.2.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
+    aria-label="Pobierz APK na Androida, wersja testowa 1.2.0, 80,8 MB">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
     </svg>
-    <span>Pobierz APK<small>Android · 1.1.0</small></span>
+    <span>Pobierz APK<small>Android · 1.2.0</small></span>
   </a></div>
         <div id="tips">
           <p id="objective"></p>
           <p>Dotknij celu, by strzelić. Przeciągnij, by wycelować, i użyj przycisku z pociskiem.</p>
           <p id="bossTips"></p>
-          <p class="keys">1–7   Broń　 R   Przeładuj　 B   Zapasy　 L   Poziomy</p>
+          <p class="keys">1–9, 0, − lub Q   Broń　 R   Przeładuj　 B   Zapasy　 L   Poziomy</p>
         </div>
         <div id="stats" hidden></div>
         <div class="menu extras">
@@ -248,6 +281,6 @@
     </div>
     <div id="loading"><svg><use href="#i-forest"/></svg><strong>Martwy Szlak</strong><small>Wczytywanie gry…</small></div>
   </main>
-  <script src="game.js?v=cd09ac88df2a"></script>
+  <script src="game.js?v=ef5e2311f200"></script>
 </body>
 </html>
