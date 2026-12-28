@@ -2,13 +2,13 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <title>Martwy Szlak • Czarny Las</title>
+  <title>Martwy Szlak • Kampania</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#131818">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="game.css?v=0c3c699cbdc4">
 </head>
 <body>
   <svg width="0" height="0" id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -61,6 +61,18 @@
       <path fill="currentColor" d="M1 10h10V7h4v3h59l6-3h10v4h13v6l42 6v17l-39-10-12-8-10 2-3 8h-8l4-11H41l-3-3H1Z"/>
       <path fill="var(--slot)" d="M1 13h68v2H1z"/>
     </symbol>
+    <symbol id="i-revolver" viewBox="0 0 110 52">
+      <path fill="currentColor" d="M1 17 39 7l9 5 3-8h8V2h24v4h7v5l14 1-8 9-9 5 13 19-16 5-15-17H53l-7-10-8 5Z"/>
+      <path stroke="var(--slot)" stroke-width="2.8" fill="none" d="m8 17 32-2 8 2m4-8v15m31-15v15M58 10h19m-19 9h19"/>
+    </symbol>
+    <symbol id="i-lmg" viewBox="0 0 150 48">
+      <path fill="currentColor" d="M2 21 9 10l21-3L26 1l17 5 24-5-9 9 16-5 32 2 17 10 24 6v14l-38-11-4 14-13-1V29l-35 2-17 10 2-9-24-3 8-7-17-6-4 8Z"/>
+      <path fill="var(--slot)" d="m23 11 13-1-3 6zM52 22 70 12l18 11-19-4zm33-9 18-1 6 8z"/>
+    </symbol>
+    <symbol id="i-arc" viewBox="0 0 150 48">
+      <path fill="currentColor" d="M1 24 30 9l21 8 8-5L30 1l43 5 14 12h43l13-6 6 12-6 12-13-6H87L73 42l-43 5 29-11-8-5-21 8Z"/>
+      <path fill="var(--slot)" d="m43 12-23 13h13l-6 11 19-14H34zm28-1 6 13-6 13-6-13z"/>
+    </symbol>
     <symbol id="i-medkit" viewBox="0 0 36 36">
       <path fill="currentColor" d="M12 3h12v9h9v12h-9v9H12v-9H3V12h9z"/>
     </symbol>
@@ -77,7 +89,7 @@
     </symbol>
   </svg>
   <main id="stage" aria-label="Martwy Szlak, poziom pierwszy">
-    <canvas id="scene" aria-label="Celuj, przeciągając po lesie. Dotknij zombie, żeby strzelić."></canvas>
+    <canvas id="scene" aria-label="Przeciągnij, by wycelować. Dotknij zombie, żeby strzelić."></canvas>
     <div id="hud">
       <button id="location" title="Wybierz poziom (L)" aria-label="Wybierz poziom">
         <svg><use href="#i-forest"/></svg>
@@ -108,7 +120,7 @@
       <div id="loadout">
         <div id="health" role="meter" aria-label="Zdrowie" aria-valuemin="0" aria-valuemax="100">
           <svg viewBox="0 0 24 24"><path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8z" fill="currentColor"/></svg>
-          <b id="hp">100</b><div class="life"><div></div></div>
+          <b id="hp">100</b><div class="life"><div></div></div><span id="equipped"></span>
         </div>
         <div id="guns">
           <button id="rifle" class="gun selected" title="Snajperka (1)" aria-label="Snajperka">
@@ -129,6 +141,18 @@
             <svg><use href="#i-shotgun"/></svg>
             <div class="ammo"><b></b><em></em></div><span>Strzelba</span>
           </button>
+          <button id="revolver" hidden class="gun" title="Lodowy rewolwer (5)" aria-label="Lodowy rewolwer">
+            <svg><use href="#i-revolver"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Rewolwer</span>
+          </button>
+          <button id="lmg" hidden class="gun" title="Smoczy Żar · ogień ciągły (6)" aria-label="Smoczy Żar">
+            <svg><use href="#i-lmg"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Smoczy Żar</span>
+          </button>
+          <button id="arc" hidden class="gun" title="Grom · wyładowania łańcuchowe (7)" aria-label="Grom">
+            <svg><use href="#i-arc"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Grom</span>
+          </button>
         </div>
       </div>
       <div id="controls">
@@ -147,8 +171,8 @@
         <div id="tips">
           <p id="objective"></p>
           <p>Dotknij celu, by strzelić. Przeciągnij, by wycelować, i użyj przycisku z pociskiem.</p>
-          <p><b>Taran</b> · Strzel w nogę, by zatrzymać szarżę.<br><b>Król Kniei</b> · Traf w głowę, zanim zaryczy.</p>
-          <p class="keys">1–4   Broń　 R   Przeładuj　 B   Zapasy　 L   Poziomy</p>
+          <p id="bossTips"></p>
+          <p class="keys">1–7   Broń　 R   Przeładuj　 B   Zapasy　 L   Poziomy</p>
         </div>
         <div id="stats" hidden></div>
         <div class="menu extras">
@@ -211,6 +235,6 @@
     </div>
     <div id="loading"><svg><use href="#i-forest"/></svg><strong>Martwy Szlak</strong><small>Wczytywanie gry…</small></div>
   </main>
-  <script src="game.js"></script>
+  <script src="game.js?v=0c3c699cbdc4"></script>
 </body>
 </html>
