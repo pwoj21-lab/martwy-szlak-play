@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Martwy Szlak • Czarny Las</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#131818">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <svg width="0" height="0" id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-forest" viewBox="0 0 64 72">
+      <path d="M32 2 61 14v34L32 69 3 48V14Z" fill="#121918" stroke="currentColor" stroke-width="2.5"/>
+      <path d="m32 8 24 10v27L32 62 8 45V18Z" stroke="currentColor" opacity=".45" fill="none"/>
+      <path fill="currentColor" d="M32 12 23 30h5l-8 9h6l-9 10h13v9h4v-9h13l-9-10h6l-8-9h5Zm-15 9-6 13h3l-5 8h10l4-6h-3l1-4Zm30 0-4 11 1 4h-3l4 6h10l-5-8h3Z"/>
+    </symbol>
+    <symbol id="i-speaker" viewBox="0 0 32 32">
+      <path d="M3 11h6l8-7v24l-8-7H3z" fill="currentColor"/>
+      <path d="M21 10q5 6 0 12m4-16q9 10 0 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 32 32">
+      <path d="M3 11h6l8-7v24l-8-7H3z" fill="currentColor"/>
+      <path d="m22 12 8 8m-8 0 8-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-skull" viewBox="0 0 32 32">
+      <path fill="currentColor" fill-rule="evenodd" d="M16 1C7 1 2 6 2 14l2 5-1 4 6 2 1 5h3v-4h2v4h3v-4h2v4h3l1-5 5-2-1-4 2-5C30 6 25 1 16 1ZM6 13l8 3q-1 6-7 3zm20 0-8 3q1 6 7 3zM16 19l-2 5 2-1 2 1Z"/>
+    </symbol>
+    <symbol id="i-scope" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="24" cy="24" r="16"/><path d="M24 1v15m0 16v15M1 24h15m16 0h15"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-reload" viewBox="0 0 48 48">
+      <path d="M38 18A15 15 0 1 0 38 30" stroke-width="4" fill="none" stroke="currentColor" stroke-linecap="round"/>
+      <path d="m41 7-1 16-14-6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-fire" viewBox="0 0 52 52">
+      <g transform="rotate(39 26 26)" fill="currentColor">
+        <path d="M19 22c0-7 3-14 7-20 4 6 7 13 7 20zm-1 3h16v18H18zm0 20h16v4H18z"/>
+        <path d="M13 21v19M8 32v14m31-32v20m5-7v14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-rifle" viewBox="0 0 150 45">
+      <g fill="currentColor">
+        <path d="M1 20h15v1h35l4-2h23v-2h32v3l12 2 26-1v19h-5l-23-8-7-3-7 9h-8l3-10H87l-1 6-10-1v-5l-22-2-5-2H16v1H1Z"/>
+        <path d="M62 7h8l10 3h21l4-2h9v9h-10l-4-2H81l-10 2h-9ZM91 6h5v5h-5Zm-9 7h4v6h-4Zm14 0h4v6h-4Z"/>
+        <path d="m57 26-7 15h-3l7-15zm4 0 11 14h-3L57 26z"/>
+      </g>
+      <path d="M55 22h22m41 4 24 2m-54 1 1 4h7l3-4" stroke="var(--slot)" stroke-width="1.7" fill="none"/>
+    </symbol>
+    <symbol id="i-pistol" viewBox="0 0 74 48">
+      <path fill="currentColor" fill-rule="evenodd" d="M4 5h4V2h5v3h43V2h5v3h5l3 11h-7l-4 5 7 21-20 3-5-17H27l-5-9H4zm23 14 3 7h9l-2-7h-3l1 5-4-5z"/>
+      <path stroke="var(--slot)" d="M5 15h61m-18-3-1-5m5 5-1-5m5 5-1-5m5 5-1-5" fill="none" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-smg" viewBox="0 0 120 48">
+      <path fill="currentColor" d="M1 14h18l3-5h7v4h20V9h14v4h15v3l34 4 5 1v21h-6v-8L79 25h-9l-3 5h-7l-6 15H43l5-20h-8l-1 18H29l1-18H19v-5H1Z"/>
+      <path fill="var(--slot)" d="M80 20l28 3v6l-28-7ZM24 16h19v3H24Z"/>
+    </symbol>
+    <symbol id="i-shotgun" viewBox="0 0 150 45">
+      <path fill="currentColor" d="M1 10h10V7h4v3h59l6-3h10v4h13v6l42 6v17l-39-10-12-8-10 2-3 8h-8l4-11H41l-3-3H1Z"/>
+      <path fill="var(--slot)" d="M1 13h68v2H1z"/>
+    </symbol>
+    <symbol id="i-medkit" viewBox="0 0 36 36">
+      <path fill="currentColor" d="M12 3h12v9h9v12h-9v9H12v-9H3V12h9z"/>
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 36 36">
+      <path d="M12 9V5h12v4M3 10h30v20H3zM3 17h30M10 14v7m16-7v7" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-hand" viewBox="0 0 40 40">
+      <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none">
+        <path d="M8 17a9 9 0 1 1 16 0M16 26V12q3-5 6 0v9q3-5 6-1 3-3 5 1 5-1 4 6l-4 10H17L6 25q0-5 5-3l5 4Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 32 32">
+      <path d="M3 12V3h9m8 0h9v9m0 8v9h-9m-8 0H3v-9" stroke="currentColor" stroke-width="3" fill="none"/>
+    </symbol>
+  </svg>
+  <main id="stage" aria-label="Martwy Szlak, poziom pierwszy">
+    <canvas id="scene" aria-label="Celuj, przeciągając po lesie. Dotknij zombie, żeby strzelić."></canvas>
+    <div id="hud">
+      <button id="location" title="Wybierz poziom (L)" aria-label="Wybierz poziom">
+        <svg><use href="#i-forest"/></svg>
+        <div><small id="levelLabel">POZIOM 01</small><h1 id="levelName">CZARNY LAS</h1></div>
+      </button>
+      <div id="progress">
+        <div class="wave"><i></i><strong>FALA <span id="wave">1</span><em id="waveTotal"></em></strong><i></i></div>
+        <div class="tally"><svg><use href="#i-skull"/></svg><span id="kills">0</span><em id="killTotal"></em></div>
+      </div>
+      <div id="boss" hidden>
+        <div class="boss-title">
+          <svg aria-hidden="true" viewBox="0 0 42 38">
+            <path d="M12 19 3 12 0 1 9 10 18 12M30 19 39 12 42 1 33 10 24 12" fill="currentColor"/>
+            <use href="#i-skull" x="6" y="7" width="30" height="30"/>
+          </svg>
+          <span id="bossName"></span>
+          <span class="boss-wave" id="bossWave"></span>
+          <span class="boss-number"><b id="bossHp"></b><em id="bossMax"></em></span>
+        </div>
+        <div id="bossMeter" role="meter" aria-valuemin="0" aria-labelledby="bossName"><div id="bossFill"></div></div>
+        <div id="windup" hidden><div id="timeLeft"></div></div>
+      </div>
+      <div class="top-actions">
+        <button id="supplies" class="round" aria-label="Zaopatrzenie i pełna wersja" title="Zaopatrzenie (B)"><svg><use href="#i-box"/></svg></button>
+        <button id="audio" class="round" aria-label="Wycisz dźwięk" title="Dźwięk (M)"><svg><use href="#i-speaker"/></svg></button>
+        <button id="pause" class="round" aria-label="Pauza" title="Pauza (Esc)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button>
+      </div>
+      <div id="loadout">
+        <div id="health" role="meter" aria-label="Zdrowie" aria-valuemin="0" aria-valuemax="100">
+          <svg viewBox="0 0 24 24"><path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8z" fill="currentColor"/></svg>
+          <b id="hp">100</b><div class="life"><div></div></div>
+        </div>
+        <div id="guns">
+          <button id="rifle" class="gun selected" title="Snajperka (1)" aria-label="Snajperka">
+            <svg><use href="#i-rifle"/></svg>
+            <div class="ammo"><b>5</b><em>/ 35</em></div>
+            <span>Snajperka</span>
+          </button>
+          <button id="pistol" class="gun" title="Pistolet (2)" aria-label="Pistolet">
+            <svg><use href="#i-pistol"/></svg>
+            <div class="ammo"><b>12</b><em>/ ∞</em></div>
+            <span>Pistolet</span>
+          </button>
+          <button id="smg" hidden class="gun" title="Pistolet maszynowy (3)" aria-label="Pistolet maszynowy">
+            <svg><use href="#i-smg"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>PM</span>
+          </button>
+          <button id="shotgun" hidden class="gun" title="Strzelba (4)" aria-label="Strzelba">
+            <svg><use href="#i-shotgun"/></svg>
+            <div class="ammo"><b></b><em></em></div><span>Strzelba</span>
+          </button>
+        </div>
+      </div>
+      <div id="controls">
+        <button id="scope" class="round" title="Przybliżenie (prawy przycisk myszy)" aria-label="Przybliżenie" aria-pressed="false"><svg><use href="#i-scope"/></svg></button>
+        <button id="reload" class="round" title="Przeładuj (R)" aria-label="Przeładuj"><svg><use href="#i-reload"/></svg></button>
+        <button id="fire" class="round" title="Strzel (spacja)" aria-label="Strzel"><svg><use href="#i-fire"/></svg></button>
+      </div>
+      <div id="hint"><svg><use href="#i-hand"/></svg><span>Dotknij celu, by strzelić</span></div>
+      <div id="message" role="status"></div>
+      <div id="action"></div>
+    </div>
+    <div id="overlay" hidden>
+      <section id="summary" role="dialog" aria-modal="true" aria-labelledby="outcome">
+        <div class="kicker">MARTWY SZLAK <i></i> <span id="menuLevel"></span></div>
+        <h2 id="outcome">Pauza</h2>
+        <div id="tips">
+          <p id="objective"></p>
+          <p>Dotknij celu, by strzelić. Przeciągnij, by wycelować, i użyj przycisku z pociskiem.</p>
+          <p><b>Taran</b> · Strzel w nogę, by zatrzymać szarżę.<br><b>Król Kniei</b> · Traf w głowę, zanim zaryczy.</p>
+          <p class="keys">1–4   Broń　 R   Przeładuj　 B   Zapasy　 L   Poziomy</p>
+        </div>
+        <div id="stats" hidden></div>
+        <div class="menu extras">
+          <button id="mapMenu">Poziomy</button>
+          <button id="shopMenu">Zaopatrzenie</button>
+          <button id="roster">Przeciwnicy</button>
+        </div>
+        <div class="menu">
+          <button id="resume">Wznów</button>
+          <button id="advance" hidden>Dalej</button>
+          <button id="restart">Powtórz poziom</button>
+          <button id="full" aria-label="Pełny ekran" title="Pełny ekran"><svg><use href="#i-expand"/></svg></button>
+        </div>
+      </section>
+      <section id="map" hidden role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+        <div class="kicker">Martwy Szlak <i></i> Kampania</div>
+        <h2 id="mapTitle">Wybierz poziom</h2>
+        <div id="levels"></div>
+        <p id="levelInfo" role="status"></p>
+        <div class="menu"><button id="mapBack">Wróć</button><button id="mapShop">Pełna wersja</button></div>
+      </section>
+      <section id="shop" hidden role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+        <div class="kicker">Martwy Szlak <i></i> <span id="storeMode"></span></div>
+        <h2 id="shopTitle">Zaopatrzenie</h2>
+        <div id="suppliesList">
+          <div class="offer"><svg><use href="#i-box"/></svg><div><b>Amunicja</b><span>Pełny zapas do każdej broni</span></div><button id="supplyAmmo"></button></div>
+          <div class="offer"><svg><use href="#i-medkit"/></svg><div><b>Apteczka</b><span id="healInfo">+40 PŻ</span></div><button id="supplyHealth"></button></div>
+        </div>
+        <div class="offer premium">
+          <svg><use href="#i-forest"/></svg>
+          <div><b id="edition">Pełna wersja</b><span>Wszystkie poziomy i bronie od razu. Darmowe zapasy bez reklam.</span></div>
+          <button id="buy"></button>
+        </div>
+        <p id="feedback" role="status"></p>
+        <div class="store-actions"><button id="shopBack">Wróć</button><button id="restore">Przywróć zakup</button><button id="privacy" hidden>Prywatność</button></div>
+      </section>
+      <section id="rewardPreview" hidden role="dialog" aria-modal="true" aria-label="Podgląd reklamy">
+        <div class="kicker">Symulacja reklamy <i></i> Offline</div>
+        <h2>Martwy Szlak</h2>
+        <p>Sprawdź, jak powstrzymać bossów w katalogu przeciwników.</p>
+        <div id="demoTrack"><div id="demoBar"></div></div>
+        <div class="menu"><button id="skip">Pomiń bez nagrody</button></div>
+      </section>
+      <section id="guide" hidden role="dialog" aria-modal="true" aria-label="Przeciwnicy">
+        <div class="model"><canvas id="portrait" width="840" height="800" aria-hidden="true"></canvas></div>
+        <div class="entry">
+          <div class="kicker">Przeciwnicy <i></i> <span id="position"></span></div>
+          <div aria-live="polite">
+            <h2 id="enemyName"></h2>
+            <div id="traits"></div>
+            <p id="advice"></p>
+          </div>
+          <div class="menu">
+            <button id="previous" aria-label="Poprzednia postać"><svg viewBox="0 0 24 24"><path d="M16 3 7 12l9 9"/></svg></button>
+            <button id="next" aria-label="Następna postać"><svg viewBox="0 0 24 24"><path d="m8 3 9 9-9 9"/></svg></button>
+            <button id="back">Wróć</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="loading"><svg><use href="#i-forest"/></svg><strong>Martwy Szlak</strong><small>Wczytywanie gry…</small></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
