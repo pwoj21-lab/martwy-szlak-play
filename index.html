@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="game.css?v=0c3c699cbdc4">
+  <link rel="stylesheet" href="game.css?v=cd09ac88df2a">
 </head>
 <body>
   <svg width="0" height="0" id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -161,13 +161,26 @@
         <button id="fire" class="round" title="Strzel (spacja)" aria-label="Strzel"><svg><use href="#i-fire"/></svg></button>
       </div>
       <div id="hint"><svg><use href="#i-hand"/></svg><span>Dotknij celu, by strzelić</span></div>
+      <a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.1.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
+    aria-label="Pobierz APK na Androida, wersja testowa 1.1.0, 54,4 MB">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+    </svg>
+    <span>Pobierz APK<small>Android · 1.1.0</small></span>
+  </a>
       <div id="message" role="status"></div>
       <div id="action"></div>
     </div>
     <div id="overlay" hidden>
       <section id="summary" role="dialog" aria-modal="true" aria-labelledby="outcome">
         <div class="kicker">MARTWY SZLAK <i></i> <span id="menuLevel"></span></div>
-        <h2 id="outcome">Pauza</h2>
+        <div class="summary-title"><h2 id="outcome">Pauza</h2><a class="apk-link" href="https://github.com/pwoj21-lab/martwy-szlak-play/releases/download/v1.1.0-test/Martwy-Szlak-test.apk" download="Martwy-Szlak-test.apk"
+    aria-label="Pobierz APK na Androida, wersja testowa 1.1.0, 54,4 MB">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+    </svg>
+    <span>Pobierz APK<small>Android · 1.1.0</small></span>
+  </a></div>
         <div id="tips">
           <p id="objective"></p>
           <p>Dotknij celu, by strzelić. Przeciągnij, by wycelować, i użyj przycisku z pociskiem.</p>
@@ -235,6 +248,6 @@
     </div>
     <div id="loading"><svg><use href="#i-forest"/></svg><strong>Martwy Szlak</strong><small>Wczytywanie gry…</small></div>
   </main>
-  <script src="game.js?v=0c3c699cbdc4"></script>
+  <script src="game.js?v=cd09ac88df2a"></script>
 </body>
 </html>
